@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "org.jetbrains.dokka"
-version = "1.0.0"
+group = "io.github.nickrobinson"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
@@ -22,9 +22,19 @@ kotlin {
 }
 
 publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/nickrobinson/dokka-llms-txt-plugin")
+            credentials {
+                username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+                password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
     publications {
         create<MavenPublication>("maven") {
-            artifactId = "llms-txt-plugin"
+            artifactId = "dokka-llms-txt-plugin"
             from(components["java"])
         }
     }
